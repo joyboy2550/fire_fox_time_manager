@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Take a Break - WebTime</title>
+  <link rel="stylesheet" href="soft.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Take a Break</h1>
+    <p id="custom">Stay focused. You can do this!</p>
+    <div class="details">
+      <div>Domain/Category: <span id="domain">-</span></div>
+      <div>Blocking in <span id="countdown">0</span> seconds</div>
+    </div>
+    <div class="actions">
+      <button id="extend" class="btn">Extend Time (+5m)</button>
+      <a href="../dashboard/index.html" target="_blank" class="btn ghost">Open Dashboard</a>
+    </div>
+  </div>
+
+  <script>
+  (async function(){
+    function getParam(name){ return new URLSearchParams(location.search).get(name) || ''; }
+    const base = getParam('d');
+    const t = Number(getParam('t')||0);
+    const type = getParam('type') || '';
+
+    document.getElementById('domain').textContent = base || '-';
+
+    // try to get settings for custom message and extend step
+    let settings = {};
+    try { settings = await browser.runtime.sendMessage({ type: 'wt_get_settings' }) || {}; } catch(_){ }
+    const extendStep = Number(settings.extendStepMin || 5);
+    if ((settings.customBlockMessage||'').trim()) {
+      document.getElementById('custom').textContent = settings.customBlockMessage;
+    }
+
+    const cd = document.getElementById('countdown');
+    let left = Math.max(0, t);
+    cd.textContent = String(left);
+    const timer = setInterval(()=>{
+      left--; cd.textContent = String(Math.max(0,left));
+      if (left <= 0) { clearInterval(timer); }
+    }, 1000);
+
+    document.getElementById('extend').addEventListener('click', async ()=>{
+      const payload = type === 'cat' ? { category: base, minutes: extendStep } : { base, minutes: extendStep };
+      const resp = await browser.runtime.sendMessage({ type: 'wt_extend_limit_today', payload });
+      if (resp && resp.ok) {
+        // Go back to original URL if present
+        const u = getParam('url');
+        if (u) location.href = u; else window.history.back();
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

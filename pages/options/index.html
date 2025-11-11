@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebTime - Options</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Options</h1>
+  </header>
+
+  <main>
+    <section>
+      <label>
+        Idle timeout (seconds):
+        <input type="number" id="idleTimeoutSec" min="10" step="5" />
+      </label>
+    </section>
+
+    <section>
+      <label>
+        <input type="checkbox" id="trackPassive" /> Track Passive time when idle
+      </label>
+    </section>
+
+    <section>
+      <label>
+        <input type="checkbox" id="includeBackgroundMedia" /> Include background media playback as Active
+      </label>
+    </section>
+
+    <section>
+      <button id="save">Save</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "manifest_version": 2,
+  "name": "WebTime Tracker & Blocker",
+  "version": "0.2.0",
+  "description": "Track time spent on websites, with Active vs Passive time, detailed stats, and per-site/category daily limits with automatic blocking.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "webRequest",
+    "webRequestBlocking",
+    "tabs",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "48": "content/icon.png",
+    "96": "content/icon.png"
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "browser_action": {
+    "default_title": "WebTime Tracker & Blocker",
+    "default_popup": "pages/dashboard/index.html",
+    "default_icon": {
+      "48": "icons/icon.png",
+      "96": "icons/icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    "pages/blocked/index.html",
+    "pages/blocked/blocked.css",
+    "pages/blocked/soft.html",
+    "pages/blocked/soft.css"
+  ],
+  "options_ui": {
+    "page": "pages/options/index.html",
+    "open_in_tab": true
+  },
+  "applications": {
+    "gecko": {
+      "id": "webtime-tracker@example.com",
+      "strict_min_version": "91.0"
+    }
+  }
+}
